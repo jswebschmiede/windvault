@@ -4,6 +4,7 @@
     "scripts": {
         "dev": "pnpm -r --if-present run dev",
         "build": "pnpm -r --if-present run build",
+        "build:site": "node scripts/build-site.mjs",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",

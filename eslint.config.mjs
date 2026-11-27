@@ -21,7 +21,7 @@ export default [
         },
     },
     {
-        files: ['**/vite.config.js', '*.config.mjs'],
+        files: ['**/vite.config.js', '*.config.mjs', 'scripts/**/*.mjs'],
         languageOptions: {
             globals: globals.node,
         },

@@ -12,6 +12,9 @@ Each component inside `packages/` acts as an isolated mini-project while sharing
 windvault/
 ├── package.json                 # Root scripts & shared devDependencies
 ├── pnpm-workspace.yaml          # pnpm workspace configuration
+├── vercel.json                  # Vercel build command & output directory
+├── scripts/
+│   └── build-site.mjs           # Builds all demos into dist/ for deployment
 ├── node_modules/                # Centralized dependencies (Vite, Tailwind CSS v4)
 └── packages/
     ├── sample-buttons/          # Demo component: Interactive Button
@@ -116,6 +119,31 @@ pnpm format:check
 Some issues cannot be fixed automatically. `pnpm fix` leaves them in place, and the next `pnpm check` reports them.
 
 For VS Code, the extensions `dbaeumer.vscode-eslint` and `esbenp.prettier-vscode` are recommended. Set Prettier as the default formatter, so that formatting on save matches `pnpm format`.
+
+---
+
+## Deployment (Vercel)
+
+The repository deploys as a single static site that shows the demo page of every component. `vercel.json` tells Vercel to run `pnpm build:site` and to serve the root `dist/` directory. Settings in `vercel.json` override the build settings in the Vercel dashboard. The project's Root Directory must stay the repository root.
+
+```bash
+pnpm build:site    # Build all demos into dist/ (same command Vercel runs)
+```
+
+`scripts/build-site.mjs` produces this output:
+
+```text
+dist/
+├── index.html               # Overview page linking to every demo
+├── apple-style-slider/      # Demo page of packages/apple-style-slider
+└── sample-buttons/          # Demo page of packages/sample-buttons
+```
+
+- Every package that has an `index.html` is built into `dist/<package-dir>/`. Packages without one are skipped.
+- The link text on the overview page comes from the `<title>` of each package's `index.html`.
+- Packages are built with Vite's `mode: 'demo'`. A package whose regular `build` is a library bundle (like `apple-style-slider`) switches to an HTML build in its `vite.config.js` when `mode === 'demo'`. Packages with a plain HTML build need no changes.
+
+`pnpm build:site` is separate from `pnpm build`: `pnpm build` still writes each package's own `dist/` (for example the library files of `apple-style-slider`).
 
 ---
 
